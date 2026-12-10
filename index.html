@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210">
+  <link rel="stylesheet" href="styles.css?v=20261210b">
 </head>
 <body>
   <header class="header">
@@ -96,20 +96,21 @@
 
     <section id="events" class="section events">
       <div class="container">
+        <!-- Each event-card carries data-date (YYYY-MM-DD). script.js moves cards between
+             Upcoming and Past by today's date and groups Past by term, so just add a card
+             anywhere in either list with the right data-date. -->
         <div id="events-upcoming" class="events-subsection">
           <h2 class="section-title" data-i18n="events.upcomingTitle">Upcoming Events</h2>
-          <div class="events-list">
-            <article class="event-card">
-              <div class="event-date">
-                <span class="event-day">17</span>
-                <span class="event-month">Sep</span>
-              </div>
-              <div class="event-details">
-                <h3>Annual General Meeting</h3>
-                <p class="event-location">SMD422 · 6:30PM to 8:00PM</p>
-              </div>
-            </article>
-            <article class="event-card">
+          <div class="events-list" id="events-upcoming-list">
+          </div>
+          <p class="events-empty" data-i18n="events.empty">More events coming soon. Follow us on Instagram for announcements.</p>
+        </div>
+        <div id="events-past" class="events-subsection">
+          <h2 class="section-title" data-i18n="events.pastTitle">Past Events</h2>
+          <div id="events-past-groups">
+            <h3 class="events-term">Fall 2026</h3>
+            <div class="events-list">
+            <article class="event-card" data-date="2026-10-07">
               <div class="event-date">
                 <span class="event-day">7</span>
                 <span class="event-month">Oct</span>
@@ -119,24 +120,30 @@
                 <p class="event-location">DMS Lobby · 5:30PM to 7:30PM</p>
               </div>
             </article>
-          </div>
-        </div>
-        <div id="events-past" class="events-subsection">
-          <h2 class="section-title" data-i18n="events.pastTitle">Past Events</h2>
-          <p class="section-subtitle" data-i18n="events.subtitle">Winter 2026</p>
-          <div class="events-list">
-            <article class="event-card">
+            <article class="event-card" data-date="2026-09-17">
               <div class="event-date">
-                <span class="event-day">31</span>
-                <span class="event-month">Jan</span>
+                <span class="event-day">17</span>
+                <span class="event-month">Sep</span>
               </div>
               <div class="event-details">
-                <h3>Bridge to Success</h3>
-                <p class="event-location">National Arts Centre · 12:30 PM</p>
-                <p>Dynamic sessions led by industry professionals, purposeful networking with recruiters and mentors, career-focused activities to help you stand out, and a formal dinner to connect and reflect in an elegant setting.</p>
+                <h3>Annual General Meeting</h3>
+                <p class="event-location">SMD422 · 6:30PM to 8:00PM</p>
               </div>
             </article>
-            <article class="event-card">
+            </div>
+            <h3 class="events-term">Winter 2026</h3>
+            <div class="events-list">
+            <article class="event-card" data-date="2026-04-08">
+              <div class="event-date">
+                <span class="event-day">8</span>
+                <span class="event-month">Apr</span>
+              </div>
+              <div class="event-details">
+                <h3>Human x Machine: The future of work</h3>
+                <p>From big tech to data, innovation, and public sector experience, our panelists bring diverse perspectives on how AI is reshaping industries in real time.</p>
+              </div>
+            </article>
+            <article class="event-card" data-date="2026-02-28">
               <div class="event-date">
                 <span class="event-day">28</span>
                 <span class="event-month">Feb</span>
@@ -147,16 +154,18 @@
                 <p>Tech-focused case cracking, networking with professionals, and an industry panel.</p>
               </div>
             </article>
-            <article class="event-card">
+            <article class="event-card" data-date="2026-01-31">
               <div class="event-date">
-                <span class="event-day">8</span>
-                <span class="event-month">Apr</span>
+                <span class="event-day">31</span>
+                <span class="event-month">Jan</span>
               </div>
               <div class="event-details">
-                <h3>Human x Machine: The future of work</h3>
-                <p>From big tech to data, innovation, and public sector experience, our panelists bring diverse perspectives on how A is reshaping industries in real time.</p>
+                <h3>Bridge to Success</h3>
+                <p class="event-location">National Arts Centre · 12:30 PM</p>
+                <p>Dynamic sessions led by industry professionals, purposeful networking with recruiters and mentors, career-focused activities to help you stand out, and a formal dinner to connect and reflect in an elegant setting.</p>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </div>
@@ -475,6 +484,6 @@
     <img src="" alt="BTA team photo" class="photo-lightbox-img">
   </div>
 
-  <script src="script.js?v=20261210"></script>
+  <script src="script.js?v=20261210b"></script>
 </body>
 </html>
