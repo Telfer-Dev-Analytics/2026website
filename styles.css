@@ -621,6 +621,19 @@ a:hover {
   color: var(--on-purple);
 }
 
+.team-avatar:has(img) {
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+}
+
+/* Headshots in assets/team are pre-cropped squares, face centred */
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .team-name {
   font-size: 1.05rem;
   font-weight: 600;
