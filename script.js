@@ -77,6 +77,69 @@
     });
   }
 
+  // ----- Events: sort into Upcoming / Past by data-date -----
+  // An event counts as upcoming through the end of its day. Past events are grouped by
+  // term (Winter Jan–Apr, Summer May–Aug, Fall Sep–Dec), newest first.
+  (function sortEvents() {
+    var upcomingList = document.getElementById('events-upcoming-list');
+    var pastGroups = document.getElementById('events-past-groups');
+    if (!upcomingList || !pastGroups) return;
+
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    function parseDate(str) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+      return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+    }
+    function termOf(d) {
+      var mo = d.getMonth();
+      var season = mo <= 3 ? 'Winter' : mo <= 7 ? 'Summer' : 'Fall';
+      return season + ' ' + d.getFullYear();
+    }
+
+    var cards = [];
+    document.querySelectorAll('#events .event-card[data-date]').forEach(function (card) {
+      var d = parseDate(card.getAttribute('data-date'));
+      if (!d) return;
+      // Keep the visible day/month in step with data-date
+      var day = card.querySelector('.event-day');
+      var month = card.querySelector('.event-month');
+      if (day) day.textContent = d.getDate();
+      if (month) month.textContent = MONTHS[d.getMonth()];
+      cards.push({ el: card, date: d });
+    });
+
+    var upcoming = cards.filter(function (c) { return c.date >= today; })
+      .sort(function (a, b) { return a.date - b.date; });
+    var past = cards.filter(function (c) { return c.date < today; })
+      .sort(function (a, b) { return b.date - a.date; });
+
+    upcomingList.innerHTML = '';
+    upcoming.forEach(function (c) { upcomingList.appendChild(c.el); });
+    var empty = document.querySelector('#events-upcoming .events-empty');
+    if (empty) empty.hidden = upcoming.length > 0;
+
+    pastGroups.innerHTML = '';
+    var currentTerm = null;
+    var list = null;
+    past.forEach(function (c) {
+      var term = termOf(c.date);
+      if (term !== currentTerm) {
+        currentTerm = term;
+        var h = document.createElement('h3');
+        h.className = 'events-term';
+        h.textContent = term;
+        list = document.createElement('div');
+        list.className = 'events-list';
+        pastGroups.appendChild(h);
+        pastGroups.appendChild(list);
+      }
+      list.appendChild(c.el);
+    });
+  })();
+
   // ----- Scroll reveal -----
   var revealOptions = { rootMargin: '0px 0px -60px 0px', threshold: 0.1 };
   var revealObserver = new IntersectionObserver(function (entries) {
